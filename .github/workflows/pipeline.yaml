@@ -121,7 +121,7 @@ jobs:
         with:
           name: smoke-test
           path: smoke
-          
+
   realise:
     if: github.ref == 'refs/heads/main'
     needs: [build, smoke-test]
@@ -134,8 +134,8 @@ jobs:
         uses: actions/checkout@v7
       - name: install ruby
         uses: ruby/setup-ruby@v1
-        with: 
-          ruby-version: '3.3'
+        with:
+          ruby-version: "3.3"
           bundler-cache: true
       - name: Download results
         uses: actions/download-artifact@v7
