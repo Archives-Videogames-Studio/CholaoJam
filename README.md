@@ -1,5 +1,12 @@
 # Cholao
 
+[![CI/CD](https://github.com/Archives-Videogames-Studio/CholaoJam/actions/workflows/pipeline.yaml/badge.svg?branch=main)](https://github.com/Archives-Videogames-Studio/CholaoJam/actions/workflows/pipeline.yaml)
+[![Versión](https://img.shields.io/github/v/tag/Archives-Videogames-Studio/CholaoJam?label=versi%C3%B3n&color=F4A62A)](https://github.com/Archives-Videogames-Studio/CholaoJam/tags)
+![Google Play](https://img.shields.io/badge/Google_Play-beta_cerrada-34A853?logo=googleplay&logoColor=white)
+![Unity](https://img.shields.io/badge/Unity-6000.7.0f1-222222?logo=unity&logoColor=white)
+![Android](https://img.shields.io/badge/Android-API_26%2B-3DDC84?logo=android&logoColor=white)
+![FMOD](https://img.shields.io/badge/FMOD-2.03.15-222222?logo=fmod&logoColor=white)
+
 Juego 2D para Android en el que atiendes un puesto de cholados en Cristo Rey. Escuchas a cada cliente, interpretas sus pistas y le preparas el cholado que quiere con tres minijuegos: hielo, sirope y fruta.
 
 Hecho en Colombia por **Archives Videogames Studio**.
