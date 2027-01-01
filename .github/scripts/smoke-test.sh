@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-PAQUETE=com.archi.vs.roguelikemvp
+PAQUETE=com.archives.cholao
 
 mkdir -p smoke
 
