@@ -1464,6 +1464,7 @@ MonoBehaviour:
   canPlay: 0
   hasStarted: 0
   finished: 0
+  ingredient: {fileID: 11400000, guid: 770c32a7c110426c9b08e93c06b430ae, type: 2}
 --- !u!1 &727337739
 GameObject:
   m_ObjectHideFlags: 0

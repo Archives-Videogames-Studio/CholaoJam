@@ -1,0 +1,10 @@
+{
+    "name": "PlayMode",
+    "optionalUnityReferences": [
+        "TestAssemblies"
+    ],
+    "references": [
+        "Game",
+        "Unity.TextMeshPro"
+    ]
+}

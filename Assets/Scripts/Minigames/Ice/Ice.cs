@@ -1,64 +1,67 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-public class Ice : MonoBehaviour
+namespace Game.Minigames
 {
-    public ParticlesMaxScriptUpdate ps;
-
-    private bool restando = false;
-    private bool suamndo = false;
-
-    public void OnRueda(InputAction.CallbackContext context)
+    public class Ice : MonoBehaviour
     {
-        if (context.performed)
-            SetHeld(true);
-        else if (context.canceled)
-            SetHeld(false);
-    }
+        public ParticlesMaxScriptUpdate ps;
 
-    public void SetHeld(bool held)
-    {
-        if (!IceMiniGameController.MachineInputEnabled)
-            return;
+        private bool restando = false;
+        private bool suamndo = false;
 
-        suamndo = held;
-        restando = !held;
-    }
-
-    void Update()
-    {
-        if (ps == null) return;
-
-        if (restando)
+        public void OnRueda(InputAction.CallbackContext context)
         {
-            if (ps.maxParticle > 0)
-            {
-                ps.maxParticle -= 1;
-            }
-            else
-            {
-                restando = false;
-            }
+            if (context.performed)
+                SetHeld(true);
+            else if (context.canceled)
+                SetHeld(false);
         }
 
-        if (suamndo)
+        public void SetHeld(bool held)
         {
-            if (ps.maxParticle < 100)
+            if (!IceMiniGameController.MachineInputEnabled)
+                return;
+
+            suamndo = held;
+            restando = !held;
+        }
+
+        void Update()
+        {
+            if (ps == null) return;
+
+            if (restando)
             {
-                ps.maxParticle += 1;
+                if (ps.maxParticle > 0)
+                {
+                    ps.maxParticle -= 1;
+                }
+                else
+                {
+                    restando = false;
+                }
             }
-            else
+
+            if (suamndo)
             {
-                suamndo = false;
+                if (ps.maxParticle < 100)
+                {
+                    ps.maxParticle += 1;
+                }
+                else
+                {
+                    suamndo = false;
+                }
             }
         }
-    }
-    public void ForceStopEmission()
-    {
-        suamndo = false;
-        restando = false;
+        public void ForceStopEmission()
+        {
+            suamndo = false;
+            restando = false;
 
-        if (ps != null)
-            ps.maxParticle = 0;
+            if (ps != null)
+                ps.maxParticle = 0;
+        }
     }
 }

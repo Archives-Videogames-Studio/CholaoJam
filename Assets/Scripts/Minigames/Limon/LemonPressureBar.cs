@@ -1,47 +1,50 @@
 using UnityEngine;
 
-public class LemonPressureBar : MonoBehaviour
+namespace Game.Minigames
 {
-    [Range(0f, 1f)]
-    public float fill = 0f;
-
-    Vector3 _initialScale;
-
-    void Awake()
+    public class LemonPressureBar : MonoBehaviour
     {
-        _initialScale = transform.localScale;
+        [Range(0f, 1f)]
+        public float fill = 0f;
 
-        if (_initialScale.x == 0f) _initialScale.x = 1f;
-        if (_initialScale.y == 0f) _initialScale.y = 0.6f;
-        if (_initialScale.z == 0f) _initialScale.z = 1f;
+        Vector3 _initialScale;
 
-        ApplyFill();
-    }
+        void Awake()
+        {
+            _initialScale = transform.localScale;
 
-    void OnValidate()
-    {
-        if (Application.isPlaying) return;
-        _initialScale = transform.localScale;
-        ApplyFill();
-    }
+            if (_initialScale.x == 0f) _initialScale.x = 1f;
+            if (_initialScale.y == 0f) _initialScale.y = 0.6f;
+            if (_initialScale.z == 0f) _initialScale.z = 1f;
 
-    void ApplyFill()
-    {
-        float clamped = Mathf.Clamp01(fill);
-        var s = _initialScale;
-        s.x = _initialScale.x * clamped;
-        transform.localScale = s;
-    }
+            ApplyFill();
+        }
 
-    public void SetFill(float value)
-    {
-        fill = Mathf.Clamp01(value);
-        ApplyFill();
-    }
+        void OnValidate()
+        {
+            if (Application.isPlaying) return;
+            _initialScale = transform.localScale;
+            ApplyFill();
+        }
 
-    public void AddFill(float delta)
-    {
-        SetFill(fill + delta);
-        Debug.Log($"[LIMON] fill = {fill:F2}");
+        void ApplyFill()
+        {
+            float clamped = Mathf.Clamp01(fill);
+            var s = _initialScale;
+            s.x = _initialScale.x * clamped;
+            transform.localScale = s;
+        }
+
+        public void SetFill(float value)
+        {
+            fill = Mathf.Clamp01(value);
+            ApplyFill();
+        }
+
+        public void AddFill(float delta)
+        {
+            SetFill(fill + delta);
+            Debug.Log($"[LIMON] fill = {fill:F2}");
+        }
     }
 }

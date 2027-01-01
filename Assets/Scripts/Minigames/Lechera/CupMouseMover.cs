@@ -1,90 +1,93 @@
 using UnityEngine;
-using UnityEngine.InputSystem; 
+using UnityEngine.InputSystem;
 
-public class CupMouseMover : MonoBehaviour
+namespace Game.Minigames
 {
-    [Header("Límites horizontales en mundo")]
-    public float minX = -5f;
-    public float maxX = 5f;
-
-    [Header("Control")]
-    public bool canMove = false;   
-
-    float _fixedY;
-    Camera _cam;
-
-    bool _isDragging = false;
-    Vector3 _dragOffset;
-
-    void Awake()
+    public class CupMouseMover : MonoBehaviour
     {
-        _cam = Camera.main;
-    }
+        [Header("Límites horizontales en mundo")]
+        public float minX = -5f;
+        public float maxX = 5f;
 
-    void Start()
-    {
-        _fixedY = transform.position.y;
-    }
+        [Header("Control")]
+        public bool canMove = false;   
 
-    void Update()
-    {
-        if (!canMove) return;
-        if (_cam == null || Pointer.current == null)
-            return;
+        float _fixedY;
+        Camera _cam;
 
-        var pointer = Pointer.current;
+        bool _isDragging = false;
+        Vector3 _dragOffset;
 
-        if (pointer.press.wasPressedThisFrame)
+        void Awake()
         {
-            StartDrag(pointer);
+            _cam = Camera.main;
         }
 
-        if (pointer.press.wasReleasedThisFrame)
+        void Start()
         {
-            _isDragging = false;
+            _fixedY = transform.position.y;
         }
 
-        if (_isDragging)
+        void Update()
         {
-            DragUpdate(pointer);
+            if (!canMove) return;
+            if (_cam == null || Pointer.current == null)
+                return;
+
+            var pointer = Pointer.current;
+
+            if (pointer.press.wasPressedThisFrame)
+            {
+                StartDrag(pointer);
+            }
+
+            if (pointer.press.wasReleasedThisFrame)
+            {
+                _isDragging = false;
+            }
+
+            if (_isDragging)
+            {
+                DragUpdate(pointer);
+            }
         }
-    }
 
-    void StartDrag(Pointer pointer)
-    {
-        Vector2 screenPos = pointer.position.ReadValue();
-        float zDist = -_cam.transform.position.z;
+        void StartDrag(Pointer pointer)
+        {
+            Vector2 screenPos = pointer.position.ReadValue();
+            float zDist = -_cam.transform.position.z;
 
-        Vector3 mouseWorld = _cam.ScreenToWorldPoint(
-            new Vector3(screenPos.x, screenPos.y, zDist)
-        );
+            Vector3 mouseWorld = _cam.ScreenToWorldPoint(
+                new Vector3(screenPos.x, screenPos.y, zDist)
+            );
 
-        _isDragging = true;
-        _dragOffset = transform.position - mouseWorld;
-    }
+            _isDragging = true;
+            _dragOffset = transform.position - mouseWorld;
+        }
 
-    void DragUpdate(Pointer pointer)
-    {
-        Vector2 screenPos = pointer.position.ReadValue();
-        float zDist = -_cam.transform.position.z;
+        void DragUpdate(Pointer pointer)
+        {
+            Vector2 screenPos = pointer.position.ReadValue();
+            float zDist = -_cam.transform.position.z;
 
-        Vector3 mouseWorld = _cam.ScreenToWorldPoint(
-            new Vector3(screenPos.x, screenPos.y, zDist)
-        );
+            Vector3 mouseWorld = _cam.ScreenToWorldPoint(
+                new Vector3(screenPos.x, screenPos.y, zDist)
+            );
 
-        Vector3 targetPos = mouseWorld + _dragOffset;
-        float clampedX = Mathf.Clamp(targetPos.x, minX, maxX);
+            Vector3 targetPos = mouseWorld + _dragOffset;
+            float clampedX = Mathf.Clamp(targetPos.x, minX, maxX);
 
-        transform.position = new Vector3(
-            clampedX,
-            _fixedY,
-            transform.position.z
-        );
-    }
-    public void EnableMovement(bool value)
-    {
-        canMove = value;
-        if (!value)
-            _isDragging = false;
+            transform.position = new Vector3(
+                clampedX,
+                _fixedY,
+                transform.position.z
+            );
+        }
+        public void EnableMovement(bool value)
+        {
+            canMove = value;
+            if (!value)
+                _isDragging = false;
+        }
     }
 }

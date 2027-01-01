@@ -1,16 +1,19 @@
 using UnityEngine;
 
-public class ParticlesMaxScriptUpdate : MonoBehaviour
+namespace Game.Minigames
 {
-    [Header("Límite de partículas emitidas")]
-    public int maxParticle = 100;
-
-    [Header("Referencia al ParticleSystem")]
-    public ParticleSystem ps;
-
-    void Update() 
+    public class ParticlesMaxScriptUpdate : MonoBehaviour
     {
-        var main = ps.main;
-        main.maxParticles = maxParticle;
+        [Header("Límite de partículas emitidas")]
+        public int maxParticle = 100;
+
+        [Header("Referencia al ParticleSystem")]
+        public ParticleSystem ps;
+
+        void Update() 
+        {
+            var main = ps.main;
+            main.maxParticles = maxParticle;
+        }
     }
 }

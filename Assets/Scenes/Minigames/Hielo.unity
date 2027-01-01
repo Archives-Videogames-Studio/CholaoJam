@@ -5663,6 +5663,7 @@ MonoBehaviour:
   currentLevel: 0
   currentFillPerSecond: 0
   canPlay: 0
+  ingredient: {fileID: 11400000, guid: 13a0fa6956ab4e1fa7c23daff833b62f, type: 2}
 --- !u!1 &236931369
 GameObject:
   m_ObjectHideFlags: 0

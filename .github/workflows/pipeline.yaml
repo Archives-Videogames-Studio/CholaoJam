@@ -1,0 +1,149 @@
+name: Cholao CI/CD
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize]
+
+concurrency:
+  group: ${{github.workflow}}-${{github.ref}}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+jobs:
+  test:
+    permissions:
+      checks: write
+      contents: read
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        testMode: [editmode, playmode]
+      fail-fast: false
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+        with:
+          lfs: true
+      - name: Cache
+        uses: actions/cache@v6
+        with:
+          path: Library
+          key: Library-${{matrix.testMode}}-${{ hashFiles('Assets/**', 'Packages/**', 'ProjectSettings/**') }}
+          restore-keys: |
+            Library-${{matrix.testMode}}
+      - name: Run tests
+        uses: game-ci/unity-test-runner@v4
+        env:
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        with:
+          checkName: ${{matrix.testMode}}
+          testMode: ${{matrix.testMode}}
+          githubToken: ${{ github.token }}
+
+  build:
+    needs: [test]
+    permissions:
+      contents: read
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        include:
+          - targetPlatform: Android
+            exportType: androidPackage
+            artifact: Android
+          - targetPlatform: Android
+            exportType: androidAppBundle
+            artifact: Android-AAB
+      max-parallel: 2
+      fail-fast: false
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+        with:
+          lfs: true
+      - name: Cache
+        uses: actions/cache@v6
+        with:
+          path: Library
+          key: Library-${{matrix.targetPlatform}}-${{ hashFiles('Assets/**', 'Packages/**', 'ProjectSettings/**') }}
+          restore-keys: |
+            Library-${{matrix.targetPlatform}}
+      - name: Build project
+        uses: game-ci/unity-builder@v6
+        env:
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        with:
+          targetPlatform: ${{matrix.targetPlatform}}
+          androidExportType: ${{matrix.exportType}}
+          androidKeystoreName: upload.keystore
+          androidKeystoreBase64: ${{secrets.ANDROID_KEYSTORE_BASE64}}
+          androidKeystorePass: ${{secrets.ANDROID_KEYSTORE_PASS}}
+          androidKeyaliasName: ${{secrets.ANDROID_KEYALIAS_NAME}}
+          androidKeyaliasPass: ${{secrets.ANDROID_KEYALIAS_PASS}}
+      - name: Upload results
+        uses: actions/upload-artifact@v7
+        with:
+          name: ${{matrix.artifact}}
+          path: build/${{matrix.targetPlatform}}
+  smoke-test:
+    needs: [build]
+    permissions:
+      contents: read
+    name: Smoke test (Android Emulator)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+      - name: Download results
+        uses: actions/download-artifact@v7
+        with:
+          name: Android
+          path: build/Android
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Emulator
+        uses: reactivecircus/android-emulator-runner@v2.38.0
+        with:
+          api-level: 35
+          target: google_apis
+          arch: x86_64
+          script: bash .github/scripts/smoke-test.sh
+          emulator-options: -no-window -gpu software -no-snapshot -noaudio -no-boot-anim
+      - name: Upload results
+        uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: smoke-test
+          path: smoke
+          
+  realise:
+    if: github.ref == 'refs/heads/main'
+    needs: [build, smoke-test]
+    permissions:
+      contents: read
+    name: Upload to Google Play
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+      - name: install ruby
+        uses: ruby/setup-ruby@v1
+        with: 
+          ruby-version: '3.3'
+          bundler-cache: true
+      - name: Download results
+        uses: actions/download-artifact@v7
+        with:
+          name: Android-AAB
+          path: build/Android
+      - name: Fastlane
+        run: bundle exec fastlane android internal
+        env:
+          AAB_PATH: ${{ github.workspace }}/build/Android/Android.aab
+          GOOGLE_PLAY_KEY: ${{ secrets.GOOGLE_PLAY_KEY }}

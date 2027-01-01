@@ -32,9 +32,13 @@ MonoBehaviour:
   - fruta
   - colores
   - inspira
-  idealFrio: 1
-  idealDulzor: 1
-  idealFruta: 2
+  recipe:
+  - ingredient: {fileID: 11400000, guid: 13a0fa6956ab4e1fa7c23daff833b62f, type: 2}
+    level: 1
+  - ingredient: {fileID: 11400000, guid: 770c32a7c110426c9b08e93c06b430ae, type: 2}
+    level: 1
+  - ingredient: {fileID: 11400000, guid: d55edcc5357a42758cc4f0618db40501, type: 2}
+    level: 2
   reactionPerfectLines:
   - "Wow\u2026 justo el equilibrio que necesitaba, me despej\xF3 la cabeza."
   - "Se siente suave, fresco y con contraste\u2026 qued\xF3 hermoso, gracias."
