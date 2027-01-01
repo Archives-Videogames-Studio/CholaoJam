@@ -5283,15 +5283,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CholadoGameState
   currentClient: {fileID: 0}
   currentClientIndex: -1
-  resultFrio: 1
-  resultDulzor: 1
-  resultFruta: 1
-  selectedFrio: 1
-  selectedDulzor: 1
-  selectedFruta: 1
-  hasFrio: 0
-  hasDulzor: 0
-  hasFruta: 0
   cristoReyRoot: {fileID: 863625570}
   choladoVisual: {fileID: 1446391923}
 --- !u!1 &1213286256
@@ -5907,6 +5898,10 @@ MonoBehaviour:
   - {fileID: 341318301}
   index: 0
   clientSequence: {fileID: 2101005978}
+  ingredients:
+  - {fileID: 11400000, guid: 13a0fa6956ab4e1fa7c23daff833b62f, type: 2}
+  - {fileID: 11400000, guid: 770c32a7c110426c9b08e93c06b430ae, type: 2}
+  - {fileID: 11400000, guid: d55edcc5357a42758cc4f0618db40501, type: 2}
 --- !u!4 &1431393061
 Transform:
   m_ObjectHideFlags: 0
@@ -6036,6 +6031,10 @@ MonoBehaviour:
     - {fileID: 21300000, guid: 5e27b8263ec666946b2e2206ee8fa67a, type: 3}
     - {fileID: 21300000, guid: 84da42ae531eb61488ba2bb9ea36be65, type: 3}
     - {fileID: 21300000, guid: 186eb743bb69c0a4892732c68757e3b2, type: 3}
+  hieloIngredient: {fileID: 11400000, guid: 13a0fa6956ab4e1fa7c23daff833b62f, type: 2}
+  siropeIngredient: {fileID: 11400000, guid: 770c32a7c110426c9b08e93c06b430ae, type: 2}
+  frutaIngredient: {fileID: 11400000, guid: d55edcc5357a42758cc4f0618db40501, type: 2}
+  extraLayers: []
 --- !u!1 &1492544661
 GameObject:
   m_ObjectHideFlags: 0
@@ -6618,11 +6617,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   machines: {fileID: 1431393060}
-  scenes:
-  - Hielo
-  - Sirope
-  - Fruta
-  machineKinds: 000000000100000002000000
   warningPanel: {fileID: 1130178780}
   warningText: {fileID: 586330574}
   warningDuration: 1.8

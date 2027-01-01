@@ -1,37 +1,40 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-public class Guiro : MonoBehaviour
+namespace Game.Minigames
 {
-    public GameObject rueda;
-    public bool girar = false;
-
-    void Update()
+    public class Guiro : MonoBehaviour
     {
-        if (girar && rueda != null)
+        public GameObject rueda;
+        public bool girar = false;
+
+        void Update()
         {
-            rueda.transform.Rotate(0, 0, 1);
+            if (girar && rueda != null)
+            {
+                rueda.transform.Rotate(0, 0, 1);
+            }
         }
-    }
 
-    public void OnGiro(InputAction.CallbackContext context)
-    {
-        SetHeld(context.action.IsPressed());
-    }
+        public void OnGiro(InputAction.CallbackContext context)
+        {
+            SetHeld(context.action.IsPressed());
+        }
 
-    public void SetHeld(bool held)
-    {
-        if (!IceMiniGameController.MachineInputEnabled)
+        public void SetHeld(bool held)
+        {
+            if (!IceMiniGameController.MachineInputEnabled)
+            {
+                girar = false;
+                return;
+            }
+
+            girar = held;
+        }
+
+        public void ForceStop()
         {
             girar = false;
-            return;
         }
-
-        girar = held;
-    }
-
-    public void ForceStop()
-    {
-        girar = false;
     }
 }

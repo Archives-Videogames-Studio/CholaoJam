@@ -3051,6 +3051,7 @@ MonoBehaviour:
   nivelFinal: 0
   FRUTA: 0
   seleccionInicial: 0
+  ingredient: {fileID: 11400000, guid: d55edcc5357a42758cc4f0618db40501, type: 2}
 --- !u!1 &1862255432
 GameObject:
   m_ObjectHideFlags: 0

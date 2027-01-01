@@ -31,9 +31,13 @@ MonoBehaviour:
   - fruta
   - suave
   - sirope
-  idealFrio: 0
-  idealDulzor: 2
-  idealFruta: 0
+  recipe:
+  - ingredient: {fileID: 11400000, guid: 13a0fa6956ab4e1fa7c23daff833b62f, type: 2}
+    level: 0
+  - ingredient: {fileID: 11400000, guid: 770c32a7c110426c9b08e93c06b430ae, type: 2}
+    level: 2
+  - ingredient: {fileID: 11400000, guid: d55edcc5357a42758cc4f0618db40501, type: 2}
+    level: 0
   reactionPerfectLines:
   - "\xA1Uy nooo, parce! Esto est\xE1 rot\xEDsimo, golazo de cholao."
   - "As\xED s\xED se sigue celebrando, mano. Dulce, fr\xEDo\u2026 brutal."

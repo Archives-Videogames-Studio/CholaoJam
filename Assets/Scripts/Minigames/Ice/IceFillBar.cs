@@ -1,37 +1,40 @@
 using UnityEngine;
 
-public class IceFillBar : MonoBehaviour
+namespace Game.Minigames
 {
-    [Range(0f, 1f)]
-    public float fill = 0f;
-
-    Vector3 _fullScale;
-
-    void Awake()
+    public class IceFillBar : MonoBehaviour
     {
-        // Escala completa (barra llena)
-        _fullScale = transform.localScale;
-        ApplyFill();
-    }
+        [Range(0f, 1f)]
+        public float fill = 0f;
 
-    void ApplyFill()
-    {
-        float clamped = Mathf.Clamp01(fill);
+        Vector3 _fullScale;
 
-        // Escalamos solo en Y, desde el pivote (que ahora está en la base)
-        Vector3 s = _fullScale;
-        s.y = _fullScale.y * clamped;
-        transform.localScale = s;
-    }
+        void Awake()
+        {
+            // Escala completa (barra llena)
+            _fullScale = transform.localScale;
+            ApplyFill();
+        }
 
-    public void SetFill(float value)
-    {
-        fill = Mathf.Clamp01(value);
-        ApplyFill();
-    }
+        void ApplyFill()
+        {
+            float clamped = Mathf.Clamp01(fill);
 
-    public void AddFill(float delta)
-    {
-        SetFill(fill + delta);
+            // Escalamos solo en Y, desde el pivote (que ahora está en la base)
+            Vector3 s = _fullScale;
+            s.y = _fullScale.y * clamped;
+            transform.localScale = s;
+        }
+
+        public void SetFill(float value)
+        {
+            fill = Mathf.Clamp01(value);
+            ApplyFill();
+        }
+
+        public void AddFill(float delta)
+        {
+            SetFill(fill + delta);
+        }
     }
 }

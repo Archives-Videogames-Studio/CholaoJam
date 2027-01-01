@@ -1,41 +1,44 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
-public class MainMenuController : MonoBehaviour
+namespace Game.UI
 {
-    [Header("Nombre de la escena de juego")]
-    public string gameplaySceneName = "CristoRey";
-
-    public void PlayGame()
+    public class MainMenuController : MonoBehaviour
     {
-        if (string.IsNullOrEmpty(gameplaySceneName))
+        [Header("Nombre de la escena de juego")]
+        public string gameplaySceneName = "CristoRey";
+
+        public void PlayGame()
         {
-            Debug.LogError("MainMenuController: gameplaySceneName no está configurado.");
-            return;
+            if (string.IsNullOrEmpty(gameplaySceneName))
+            {
+                Debug.LogError("MainMenuController: gameplaySceneName no está configurado.");
+                return;
+            }
+
+            Debug.Log($"Cargando escena de juego: {gameplaySceneName}");
+            SceneManager.LoadScene(gameplaySceneName);
         }
 
-        Debug.Log($"Cargando escena de juego: {gameplaySceneName}");
-        SceneManager.LoadScene(gameplaySceneName);
-    }
+        public void QuitGame()
+        {
+            Debug.Log("Saliendo del juego...");
 
-    public void QuitGame()
-    {
-        Debug.Log("Saliendo del juego...");
+        #if UNITY_EDITOR
+            UnityEditor.EditorApplication.isPlaying = false;
+        #else
+            Application.Quit();
+        #endif
+        }
 
-    #if UNITY_EDITOR
-        UnityEditor.EditorApplication.isPlaying = false;
-    #else
-        Application.Quit();
-    #endif
-    }
+        public void OpenSettings()
+        {
+            Debug.Log("Settings aún no implementado.");
+        }
 
-    public void OpenSettings()
-    {
-        Debug.Log("Settings aún no implementado.");
-    }
-
-    public void OpenCredits()
-    {
-        Debug.Log("Créditos aún no implementado.");
+        public void OpenCredits()
+        {
+            Debug.Log("Créditos aún no implementado.");
+        }
     }
 }

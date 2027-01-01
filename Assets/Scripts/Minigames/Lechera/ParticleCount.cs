@@ -1,67 +1,70 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-public class ParticleCount : MonoBehaviour
+namespace Game.Minigames
 {
-    [Header("Referencia al emisor (lechera)")]
-    public ParticlesMaxScript source;
-
-    private ParticleSystem ps;
-    private readonly List<ParticleSystem.Particle> inside = new();
-
-    [SerializeField] private int   particleInside;
-    [SerializeField] private int   roundTotalParticles;
-    [SerializeField] private float porcentaje;
-
-    [Header("Frecuencia de log (debug)")]
-    public float logInterval = 0.5f;
-    private float _logTimer;
-
-    private void Start()
+    public class ParticleCount : MonoBehaviour
     {
-        if (source == null || source.ps == null)
+        [Header("Referencia al emisor (lechera)")]
+        public ParticlesMaxScript source;
+
+        private ParticleSystem ps;
+        private readonly List<ParticleSystem.Particle> inside = new();
+
+        [SerializeField] private int   particleInside;
+        [SerializeField] private int   roundTotalParticles;
+        [SerializeField] private float porcentaje;
+
+        [Header("Frecuencia de log (debug)")]
+        public float logInterval = 0.5f;
+        private float _logTimer;
+
+        private void Start()
         {
-            Debug.LogError("[ParticleCount] Falta asignar ParticlesMaxScript o su ParticleSystem.");
-            enabled = false;
-            return;
+            if (source == null || source.ps == null)
+            {
+                Debug.LogError("[ParticleCount] Falta asignar ParticlesMaxScript o su ParticleSystem.");
+                enabled = false;
+                return;
+            }
+
+            ps = source.ps;
         }
 
-        ps = source.ps;
-    }
-
-    private void Update()
-    {
-        if (roundTotalParticles <= 0) return;
-
-        porcentaje = (float)particleInside / roundTotalParticles * 100f;
-
-        _logTimer += Time.deltaTime;
-        if (_logTimer >= logInterval)
+        private void Update()
         {
-            _logTimer = 0f;
+            if (roundTotalParticles <= 0) return;
+
+            porcentaje = (float)particleInside / roundTotalParticles * 100f;
+
+            _logTimer += Time.deltaTime;
+            if (_logTimer >= logInterval)
+            {
+                _logTimer = 0f;
+            }
         }
-    }
 
-    private void OnParticleTrigger()
-    {
-        if (ps == null) return;
-
-        int entered = ps.GetTriggerParticles(ParticleSystemTriggerEventType.Enter, inside);
-        if (entered > 0)
+        private void OnParticleTrigger()
         {
-            particleInside += entered;
+            if (ps == null) return;
+
+            int entered = ps.GetTriggerParticles(ParticleSystemTriggerEventType.Enter, inside);
+            if (entered > 0)
+            {
+                particleInside += entered;
+            }
         }
-    }
 
-    public void ResetCount()
-    {
-        particleInside = 0;
-    }
+        public void ResetCount()
+        {
+            particleInside = 0;
+        }
 
-    public int GetCollectedCount() => particleInside;
+        public int GetCollectedCount() => particleInside;
 
-    public void SetRoundTotalParticles(int total)
-    {
-        roundTotalParticles = total;
+        public void SetRoundTotalParticles(int total)
+        {
+            roundTotalParticles = total;
+        }
     }
 }
