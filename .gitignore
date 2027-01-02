@@ -112,3 +112,8 @@ ExportedObj/
 ._*
 Thumbs.db
 desktop.ini
+
+#--------------- e2e ----------------------
+!e2e/Cholao.E2E.csproj
+e2e/bin
+e2e/obj
